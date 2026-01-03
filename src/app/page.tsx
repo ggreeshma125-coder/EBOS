@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import type { MoodLog, JournalEntry } from '@/lib/types';
+import { initialMoods, initialJournalEntries } from '@/lib/data';
 import { BarChart3, BookOpen, BrainCircuit, Sparkles } from 'lucide-react';
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -9,19 +10,6 @@ import MoodCheckIn from '@/components/emotimap/MoodCheckIn';
 import EmotionalTimeline from '@/components/emotimap/EmotionalTimeline';
 import Journal from '@/components/emotimap/Journal';
 import PersonalizedInsights from '@/components/emotimap/PersonalizedInsights';
-
-// Mock data for initial state
-const initialMoods: MoodLog[] = [
-  { id: '1', date: new Date(Date.now() - 4 * 24 * 60 * 60 * 1000), emotion: 'Joy', intensity: 4, note: 'Had a great morning walk.' },
-  { id: '2', date: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000), emotion: 'Neutral', intensity: 3, note: 'A regular workday.' },
-  { id: '3', date: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000), emotion: 'Sadness', intensity: 2, note: 'Missing my family.' },
-  { id: '4', date: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000), emotion: 'Excitement', intensity: 5, note: 'Starting a new project!' },
-];
-
-const initialJournalEntries: JournalEntry[] = [
-  { id: '1', date: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000), title: 'Feeling a bit down', content: 'Today felt a little heavy. I think I\'m just homesick. It comes in waves. Writing it down helps to acknowledge it.' },
-  { id: '2', date: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000), title: 'New Beginnings', content: 'Kicking off the new project at work has me buzzing with ideas. I feel a surge of creative energy and optimism. I want to channel this into something amazing.' },
-];
 
 export default function Home() {
   const [moods, setMoods] = useState<MoodLog[]>(initialMoods);
