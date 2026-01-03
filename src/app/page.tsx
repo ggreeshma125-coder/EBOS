@@ -19,11 +19,11 @@ export default function Home() {
   const [journalEntries, setJournalEntries] = useState<JournalEntry[]>(parsedInitialJournalEntries);
 
   const addMoodLog = (newLog: Omit<MoodLog, 'id' | 'date'>) => {
-    setMoods(prev => [...prev, { ...newLog, id: crypto.randomUUID(), date: new Date() }].sort((a, b) => a.date.getTime() - b.date.getTime()));
+    setMoods(prev => [...prev, { ...newLog, id: `mood-${Date.now()}`, date: new Date() }].sort((a, b) => a.date.getTime() - b.date.getTime()));
   };
 
   const addJournalEntry = (newEntry: Omit<JournalEntry, 'id' | 'date'>) => {
-    setJournalEntries(prev => [...prev, { ...newEntry, id: crypto.randomUUID(), date: new Date() }].sort((a, b) => b.date.getTime() - a.date.getTime()));
+    setJournalEntries(prev => [...prev, { ...newEntry, id: `journal-${Date.now()}`, date: new Date() }].sort((a, b) => b.date.getTime() - a.date.getTime()));
   };
 
   return (
