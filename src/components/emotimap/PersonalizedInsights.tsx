@@ -4,8 +4,8 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import * as z from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { getPersonalizedInsights } from "@/ai/flows/personalized-emotional-insights";
 import type { MoodLog, JournalEntry } from "@/lib/types";
+import { getInsightsAction } from "@/app/actions";
 
 import {
   Card,
@@ -37,18 +37,6 @@ const insightsSchema = z.object({
 });
 
 type InsightsFormValues = z.infer<typeof insightsSchema>;
-
-// Server action to be called from the client
-async function getInsightsAction(emotionalData: string, userQuery: string) {
-  "use server";
-  try {
-    const result = await getPersonalizedInsights({ emotionalData, userQuery });
-    return { insights: result.insights };
-  } catch (error) {
-    console.error("Error getting insights:", error);
-    return { error: "Failed to generate insights. Please try again." };
-  }
-}
 
 export default function PersonalizedInsights({ moodLogs, journalEntries }: PersonalizedInsightsProps) {
   const [insights, setInsights] = useState<string | null>(null);
