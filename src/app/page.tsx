@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import type { MoodLog, JournalEntry } from '@/lib/types';
 import { initialMoods, initialJournalEntries } from '@/lib/data';
 import { BarChart3, BookOpen, BrainCircuit, Sparkles } from 'lucide-react';
@@ -12,8 +12,11 @@ import Journal from '@/components/emotimap/Journal';
 import PersonalizedInsights from '@/components/emotimap/PersonalizedInsights';
 
 export default function Home() {
-  const [moods, setMoods] = useState<MoodLog[]>(initialMoods);
-  const [journalEntries, setJournalEntries] = useState<JournalEntry[]>(initialJournalEntries);
+  const parsedInitialMoods = useMemo(() => initialMoods.map(m => ({ ...m, date: new Date(m.date) })), []);
+  const parsedInitialJournalEntries = useMemo(() => initialJournalEntries.map(e => ({ ...e, date: new Date(e.date) })), []);
+
+  const [moods, setMoods] = useState<MoodLog[]>(parsedInitialMoods);
+  const [journalEntries, setJournalEntries] = useState<JournalEntry[]>(parsedInitialJournalEntries);
 
   const addMoodLog = (newLog: Omit<MoodLog, 'id' | 'date'>) => {
     setMoods(prev => [...prev, { ...newLog, id: crypto.randomUUID(), date: new Date() }].sort((a, b) => a.date.getTime() - b.date.getTime()));
